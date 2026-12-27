@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+
+  <title>Movie Details | Universe Movies</title>
+  <meta name="description" content="Explore movie and TV series details, ratings, cast and trailers on Universe Movies.">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="../index.html" class="brand">
+      <span class="brand-symbol">✦</span>
+      <span class="brand-name">UNIVERSE <small>MOVIES</small></span>
+    </a>
+
+    <nav class="desktop-nav">
+      <a href="../index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="search.html">Search</a>
+      <a href="watchlist.html">My List</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="search.html" class="icon-button" aria-label="Search">⌕</a>
+      <a href="profile.html" class="icon-button" aria-label="Profile">◉</a>
+    </div>
+  </header>
+
+  <main id="detailsPage">
+
+    <!-- MOVIE HERO -->
+    <section class="details-hero" id="detailsHero">
+      <div class="details-backdrop" id="detailsBackdrop"></div>
+
+      <div class="details-overlay"></div>
+
+      <div class="details-content page-container">
+        <a href="javascript:history.back()" class="back-link">← Back</a>
+
+        <div class="details-layout">
+
+          <div class="details-poster">
+            <img
+              id="moviePoster"
+              src=""
+              alt="Movie poster"
+            >
+          </div>
+
+          <div class="details-information">
+            <span class="eyebrow" id="movieType">UNIVERSE ORIGINAL COLLECTION</span>
+
+            <h1 id="movieTitle">Loading title...</h1>
+
+            <p class="details-meta" id="movieMeta"></p>
+
+            <div class="details-rating" id="movieRating"></div>
+
+            <div class="details-genres" id="movieGenres"></div>
+
+            <p class="details-description" id="movieDescription">
+              Loading movie information...
+            </p>
+
+            <div class="details-actions">
+              <button id="watchButton" class="primary-button" type="button">
+                ▶ Watch Now
+              </button>
+
+              <button id="watchlistButton" class="secondary-button" type="button">
+                ♡ Add to My List
+              </button>
+            </div>
+
+            <p class="playback-notice" id="playbackNotice">
+              Streaming availability has not been confirmed.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ADDITIONAL INFORMATION -->
+    <section class="page-container details-extra">
+
+      <div class="details-extra-grid">
+        <div class="details-info-block">
+          <span class="eyebrow">FEATURED CAST</span>
+          <h2>Cast & Crew</h2>
+          <div id="movieCast" class="cast-list">
+            Information unavailable.
+          </div>
+        </div>
+
+        <div class="details-info-block">
+          <span class="eyebrow">ENTERTAINMENT</span>
+          <h2>Movie Information</h2>
+
+          <div class="info-row">
+            <span>Original Title</span>
+            <strong id="originalTitle">—</strong>
+          </div>
+
+          <div class="info-row">
+            <span>Release Date</span>
+            <strong id="releaseDate">—</strong>
+          </div>
+
+          <div class="info-row">
+            <span>Language</span>
+            <strong id="movieLanguage">—</strong>
+          </div>
+
+          <div class="info-row">
+            <span>Country</span>
+            <strong id="movieCountry">—</strong>
+          </div>
+
+          <div class="info-row">
+            <span>Runtime</span>
+            <strong id="movieRuntime">—</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRAILER -->
+      <section class="trailer-section">
+        <span class="eyebrow">WATCH THE PREVIEW</span>
+        <h2>Official Trailer</h2>
+
+        <div id="trailerContainer" class="trailer-container">
+          <p>Trailer not available.</p>
+        </div>
+      </section>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <a href="../index.html" class="footer-brand">✦ UNIVERSE MOVIES</a>
+    <p>Your Universe. Your Cinema.</p>
+    <small>© <span id="currentYear"></span> Universe Movies.</small>
+  </footer>
+
+  <!-- MOBILE NAVIGATION -->
+  <nav class="mobile-bottom-nav">
+    <a href="../index.html">
+      <span>⌂</span>
+      <small>Home</small>
+    </a>
+
+    <a href="explore.html">
+      <span>✧</span>
+      <small>Explore</small>
+    </a>
+
+    <a href="search.html">
+      <span>⌕</span>
+      <small>Search</small>
+    </a>
+
+    <a href="watchlist.html">
+      <span>♡</span>
+      <small>My List</small>
+    </a>
+
+    <a href="profile.html">
+      <span>◉</span>
+      <small>Profile</small>
+    </a>
+  </nav>
+
+  <script src="../script.js"></script>
+
+  <script>
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+    const params = new URLSearchParams(window.location.search);
+    const movieId = params.get("id");
+
+    const fallbackPoster =
+      "https://placehold.co/500x750/111111/d8b875?text=Universe+Movies";
+
+    function setText(id, value) {
+      document.getElementById(id).textContent = value || "—";
+    }
+
+    function safeImageUrl(value) {
+      try {
+        const url = new URL(value);
+
+        if (url.protocol === "https:" || url.protocol === "http:") {
+          return url.href;
+        }
+      } catch (error) {}
+
+      return fallbackPoster;
+    }
+
+    async function loadMovieDetails() {
+      const title = document.getElementById("movieTitle");
+
+      if (!movieId) {
+        title.textContent = "Movie Not Found";
+        setText("movieDescription", "No movie ID was provided.");
+        return;
+      }
+
+      try {
+        const response = await fetch("../data/demo-movies.json");
+
+        if (!response.ok) {
+          throw new Error("Unable to load catalogue.");
+        }
+
+        const catalogue = await response.json();
+
+        const movie = catalogue.movies.find(
+          item => String(item.id) === String(movieId)
+        );
+
+        if (!movie) {
+          title.textContent = "Movie Not Found";
+          setText("movieDescription", "This title does not exist in the catalogue.");
+          return;
+        }
+
+        document.title = `${movie.title} | Universe Movies`;
+
+        title.textContent = movie.title;
+
+        const poster = safeImageUrl(movie.poster);
+        const backdrop = safeImageUrl(movie.backdrop);
+
+        document.getElementById("moviePoster").src = poster;
+        document.getElementById("moviePoster").onerror = event => {
+          event.target.src = fallbackPoster;
+        };
+
+        document.getElementById("detailsBackdrop").style.backgroundImage =
+          `url("${backdrop}")`;
+
+        setText(
+          "movieType",
+          movie.type === "series" ? "TV SERIES" : "FEATURED MOVIE"
+        );
+
+        setText(
+          "movieMeta",
+          [movie.year, movie.runtime, movie.language]
+            .filter(Boolean)
+            .join(" • ")
+        );
+
+        setText(
+          "movieRating",
+          movie.rating ? `★ ${movie.rating} / 10` : "Rating unavailable"
+        );
+
+        setText("movieDescription", movie.description);
+        setText("originalTitle", movie.originalTitle);
+        setText("releaseDate", movie.releaseDate);
+        setText("movieLanguage", movie.language);
+        setText("movieCountry", movie.country);
+        setText("movieRuntime", movie.runtime);
+
+        const genres = document.getElementById("movieGenres");
+        genres.replaceChildren();
+
+        (movie.genres || []).forEach(genre => {
+          const badge = document.createElement("span");
+          badge.className = "genre-badge";
+          badge.textContent = genre;
+          genres.appendChild(badge);
+        });
+
+        const cast = document.getElementById("movieCast");
+        cast.replaceChildren();
+
+        (movie.featuredCast || []).forEach(person => {
+          const item = document.createElement("span");
+          item.className = "cast-member";
+          item.textContent = person;
+          cast.appendChild(item);
+        });
+
+        if (!movie.featuredCast?.length) {
+          cast.textContent = "Cast information unavailable.";
+        }
+
+        // WATCHLIST
+        const watchlistButton =
+          document.getElementById("watchlistButton");
+
+        function updateWatchlistButton() {
+          const saved =
+            typeof isInWatchlist === "function" &&
+            isInWatchlist(movie.id);
+
+          watchlistButton.textContent = saved
+            ? "♥ Added to My List"
+            : "♡ Add to My List";
+        }
+
+        updateWatchlistButton();
+
+        watchlistButton.addEventListener("click", () => {
+          if (typeof addToWatchlist !== "function" ||
+              typeof removeFromWatchlist !== "function") {
+            return;
+          }
+
+          if (isInWatchlist(movie.id)) {
+            removeFromWatchlist(movie.id);
+          } else {
+            addToWatchlist(movie.id);
+          }
+
+          updateWatchlistButton();
+        });
+
+        // PLAYBACK AVAILABILITY
+        const watchButton = document.getElementById("watchButton");
+        const playbackNotice = document.getElementById("playbackNotice");
+
+        if (movie.playback?.available === true &&
+            movie.playback?.manifestUrl) {
+          watchButton.disabled = false;
+          playbackNotice.textContent =
+            "An authorised playback source is configured.";
+        } else {
+          watchButton.disabled = true;
+          watchButton.textContent = "▶ Not Available";
+          playbackNotice.textContent =
+            "No authorised streaming source is currently configured.";
+        }
+
+        // TRAILER
+        const trailerContainer =
+          document.getElementById("trailerContainer");
+
+        const trailerUrl = movie.trailer;
+
+        if (trailerUrl) {
+          const trailerLink = document.createElement("a");
+          trailerLink.href = safeImageUrl(trailerUrl);
+          trailerLink.target = "_blank";
+          trailerLink.rel = "noopener noreferrer";
+          trailerLink.textContent = "Watch Trailer ↗";
+
+          trailerContainer.replaceChildren(trailerLink);
+        }
+
+      } catch (error) {
+        title.textContent = "Unable to Load Movie";
+        setText("movieDescription", error.message);
+      }
+    }
+
+    loadMovieDetails();
+  </script>
+
+</body>
+</html>
