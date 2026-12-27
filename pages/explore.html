@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+
+  <title>Explore Movies & TV Series | Universe Movies</title>
+  <meta name="description" content="Explore movies and TV series across action, drama, comedy, science fiction and more at Universe Movies.">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="../index.html" class="brand">
+      <span class="brand-symbol">✦</span>
+      <span class="brand-name">UNIVERSE <small>MOVIES</small></span>
+    </a>
+
+    <nav class="desktop-nav">
+      <a href="../index.html">Home</a>
+      <a href="explore.html" class="active">Explore</a>
+      <a href="search.html">Search</a>
+      <a href="watchlist.html">My List</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="search.html" class="icon-button" aria-label="Search">⌕</a>
+      <a href="profile.html" class="icon-button" aria-label="Profile">◉</a>
+    </div>
+  </header>
+
+  <main class="page-container">
+
+    <!-- PAGE INTRO -->
+    <section class="page-heading">
+      <span class="eyebrow">YOUR ENTERTAINMENT DESTINATION</span>
+      <h1>Explore <span class="gold-text">Universe</span></h1>
+      <p>Discover your next favourite movie or series.</p>
+    </section>
+
+    <!-- CONTENT TYPE -->
+    <section class="explore-section">
+      <div class="section-heading">
+        <h2>Browse Collection</h2>
+      </div>
+
+      <div class="explore-type-grid">
+        <a href="#movies" class="explore-type-card">
+          <span class="explore-type-icon">🎬</span>
+          <span>
+            <strong>Movies</strong>
+            <small>Discover films</small>
+          </span>
+          <span class="card-arrow">→</span>
+        </a>
+
+        <a href="#series" class="explore-type-card">
+          <span class="explore-type-icon">📺</span>
+          <span>
+            <strong>TV Series</strong>
+            <small>Explore episodes</small>
+          </span>
+          <span class="card-arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- GENRES -->
+    <section class="explore-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">FIND YOUR MOOD</span>
+          <h2>Browse by Genre</h2>
+        </div>
+      </div>
+
+      <div class="genre-grid">
+        <a href="#movies" class="genre-card genre-action">
+          <span>⚔️</span>
+          <strong>Action</strong>
+        </a>
+
+        <a href="#movies" class="genre-card genre-adventure">
+          <span>🌍</span>
+          <strong>Adventure</strong>
+        </a>
+
+        <a href="#movies" class="genre-card genre-comedy">
+          <span>😂</span>
+          <strong>Comedy</strong>
+        </a>
+
+        <a href="#movies" class="genre-card genre-drama">
+          <span>🎭</span>
+          <strong>Drama</strong>
+        </a>
+
+        <a href="#movies" class="genre-card genre-horror">
+          <span>👻</span>
+          <strong>Horror</strong>
+        </a>
+
+        <a href="#movies" class="genre-card genre-scifi">
+          <span>🚀</span>
+          <strong>Sci-Fi</strong>
+        </a>
+
+        <a href="#movies" class="genre-card genre-romance">
+          <span>❤️</span>
+          <strong>Romance</strong>
+        </a>
+
+        <a href="#movies" class="genre-card genre-thriller">
+          <span>🔍</span>
+          <strong>Thriller</strong>
+        </a>
+      </div>
+    </section>
+
+    <!-- MOVIES -->
+    <section class="explore-section" id="movies">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">THE BIG SCREEN COLLECTION</span>
+          <h2>Movies</h2>
+        </div>
+        <a href="search.html?type=movie" class="text-link">View All →</a>
+      </div>
+
+      <div class="empty-explore-state">
+        <span>🎞️</span>
+        <h3>Movie Collection</h3>
+        <p>Movie listings will appear here when the catalogue is connected.</p>
+      </div>
+    </section>
+
+    <!-- SERIES -->
+    <section class="explore-section" id="series">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">YOUR NEXT BINGE</span>
+          <h2>TV Series</h2>
+        </div>
+        <a href="search.html?type=series" class="text-link">View All →</a>
+      </div>
+
+      <div class="empty-explore-state">
+        <span>📺</span>
+        <h3>Series Collection</h3>
+        <p>Discover TV series and episodes in a future catalogue update.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <a href="../index.html" class="footer-brand">✦ UNIVERSE MOVIES</a>
+    <p>Your Universe. Your Cinema.</p>
+    <small>© <span id="currentYear"></span> Universe Movies.</small>
+  </footer>
+
+  <!-- MOBILE NAVIGATION -->
+  <nav class="mobile-bottom-nav">
+    <a href="../index.html">
+      <span>⌂</span>
+      <small>Home</small>
+    </a>
+
+    <a href="explore.html" class="active">
+      <span>✧</span>
+      <small>Explore</small>
+    </a>
+
+    <a href="search.html">
+      <span>⌕</span>
+      <small>Search</small>
+    </a>
+
+    <a href="watchlist.html">
+      <span>♡</span>
+      <small>My List</small>
+    </a>
+
+    <a href="profile.html">
+      <span>◉</span>
+      <small>Profile</small>
+    </a>
+  </nav>
+
+  <script>
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
