@@ -1,0 +1,257 @@
+{
+  "catalogue": {
+    "name": "Universe Movies",
+    "version": "1.0.0",
+    "lastUpdated": "2026-12-28",
+    "description": "Demonstration movie and television catalogue"
+  },
+  "categories": [
+    {
+      "id": "trending",
+      "name": "Trending Now",
+      "description": "Currently trending titles"
+    },
+    {
+      "id": "popular",
+      "name": "Popular Movies",
+      "description": "Popular cinematic titles"
+    },
+    {
+      "id": "latest",
+      "name": "Latest Releases",
+      "description": "Recently released titles"
+    },
+    {
+      "id": "recommended",
+      "name": "Recommended",
+      "description": "Recommended entertainment"
+    }
+  ],
+  "genres": [
+    "Action",
+    "Adventure",
+    "Animation",
+    "Comedy",
+    "Crime",
+    "Documentary",
+    "Drama",
+    "Fantasy",
+    "Horror",
+    "Mystery",
+    "Romance",
+    "Sci-Fi",
+    "Thriller",
+    "War",
+    "Western"
+  ],
+  "movies": [
+    {
+      "id": "movie-001",
+      "title": "Dune: Part Two",
+      "originalTitle": "Dune: Part Two",
+      "year": 2024,
+      "releaseDate": "2024-02-27",
+      "rating": 8.5,
+      "runtime": 166,
+      "type": "movie",
+      "status": "released",
+      "genres": ["Sci-Fi", "Adventure", "Action"],
+      "language": "English",
+      "country": "United States",
+      "poster": "https://image.tmdb.org/t/p/w500/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/original/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
+      "description": "Paul Atreides joins forces with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.",
+      "featured": true,
+      "categories": ["trending", "popular"],
+      "featuredCast": ["Timothée Chalamet", "Zendaya", "Rebecca Ferguson"],
+      "trailer": "",
+      "playback": {
+        "available": false,
+        "provider": null,
+        "manifestUrl": null
+      }
+    },
+    {
+      "id": "movie-002",
+      "title": "Deadpool & Wolverine",
+      "originalTitle": "Deadpool & Wolverine",
+      "year": 2024,
+      "releaseDate": "2024-07-24",
+      "rating": 7.6,
+      "runtime": 128,
+      "type": "movie",
+      "status": "released",
+      "genres": ["Action", "Comedy", "Sci-Fi"],
+      "language": "English",
+      "country": "United States",
+      "poster": "https://image.tmdb.org/t/p/w500/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg",
+      "backdrop": "",
+      "description": "Wade Wilson joins forces with Wolverine on an unexpected adventure across the multiverse.",
+      "featured": false,
+      "categories": ["trending", "popular"],
+      "featuredCast": ["Ryan Reynolds", "Hugh Jackman"],
+      "trailer": "",
+      "playback": {
+        "available": false,
+        "provider": null,
+        "manifestUrl": null
+      }
+    },
+    {
+      "id": "movie-003",
+      "title": "Oppenheimer",
+      "originalTitle": "Oppenheimer",
+      "year": 2023,
+      "releaseDate": "2023-07-19",
+      "rating": 8.3,
+      "runtime": 181,
+      "type": "movie",
+      "status": "released",
+      "genres": ["Drama", "History", "Thriller"],
+      "language": "English",
+      "country": "United States",
+      "poster": "https://image.tmdb.org/t/p/w500/ptpr0kGAckfQkJeJIt8st5dglvd.jpg",
+      "backdrop": "",
+      "description": "The story of J. Robert Oppenheimer and his role in the development of the atomic bomb.",
+      "featured": false,
+      "categories": ["trending", "recommended"],
+      "featuredCast": ["Cillian Murphy", "Emily Blunt", "Robert Downey Jr."],
+      "trailer": "",
+      "playback": {
+        "available": false,
+        "provider": null,
+        "manifestUrl": null
+      }
+    },
+    {
+      "id": "movie-004",
+      "title": "Poor Things",
+      "originalTitle": "Poor Things",
+      "year": 2023,
+      "releaseDate": "2023-12-07",
+      "rating": 7.8,
+      "runtime": 141,
+      "type": "movie",
+      "status": "released",
+      "genres": ["Drama", "Romance", "Sci-Fi"],
+      "language": "English",
+      "country": "Ireland",
+      "poster": "https://image.tmdb.org/t/p/w500/kCGlIMHnOm8JPXq3rXM6c5wMxcT.jpg",
+      "backdrop": "",
+      "description": "A young woman embarks on an extraordinary journey of self-discovery and freedom.",
+      "featured": false,
+      "categories": ["trending", "recommended"],
+      "featuredCast": ["Emma Stone", "Mark Ruffalo", "Willem Dafoe"],
+      "trailer": "",
+      "playback": {
+        "available": false,
+        "provider": null,
+        "manifestUrl": null
+      }
+    },
+    {
+      "id": "movie-005",
+      "title": "The Batman",
+      "originalTitle": "The Batman",
+      "year": 2022,
+      "releaseDate": "2022-03-01",
+      "rating": 7.8,
+      "runtime": 176,
+      "type": "movie",
+      "status": "released",
+      "genres": ["Action", "Crime", "Drama"],
+      "language": "English",
+      "country": "United States",
+      "poster": "https://image.tmdb.org/t/p/w500/ptpr0kGAckfQkJeJIt8st5dglvd.jpg",
+      "backdrop": "",
+      "description": "Batman investigates corruption in Gotham City while pursuing a mysterious serial killer.",
+      "featured": false,
+      "categories": ["popular"],
+      "featuredCast": ["Robert Pattinson", "Zoë Kravitz", "Paul Dano"],
+      "trailer": "",
+      "playback": {
+        "available": false,
+        "provider": null,
+        "manifestUrl": null
+      }
+    },
+    {
+      "id": "movie-006",
+      "title": "Spider-Man: Across the Spider-Verse",
+      "originalTitle": "Spider-Man: Across the Spider-Verse",
+      "year": 2023,
+      "releaseDate": "2023-05-31",
+      "rating": 8.6,
+      "runtime": 140,
+      "type": "movie",
+      "status": "released",
+      "genres": ["Animation", "Action", "Adventure"],
+      "language": "English",
+      "country": "United States",
+      "poster": "https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
+      "backdrop": "",
+      "description": "Miles Morales travels across the multiverse and encounters a team of Spider-People.",
+      "featured": false,
+      "categories": ["popular", "recommended"],
+      "featuredCast": ["Shameik Moore", "Hailee Steinfeld", "Oscar Isaac"],
+      "trailer": "",
+      "playback": {
+        "available": false,
+        "provider": null,
+        "manifestUrl": null
+      }
+    },
+    {
+      "id": "movie-007",
+      "title": "John Wick: Chapter 4",
+      "originalTitle": "John Wick: Chapter 4",
+      "year": 2023,
+      "releaseDate": "2023-03-22",
+      "rating": 7.6,
+      "runtime": 169,
+      "type": "movie",
+      "status": "released",
+      "genres": ["Action", "Thriller", "Crime"],
+      "language": "English",
+      "country": "United States",
+      "poster": "https://image.tmdb.org/t/p/w500/kQs6keheMwCxJxrzV83VUwFtHkB.jpg",
+      "backdrop": "",
+      "description": "John Wick discovers a path to defeating the High Table, but powerful enemies stand in his way.",
+      "featured": false,
+      "categories": ["popular"],
+      "featuredCast": ["Keanu Reeves", "Donnie Yen", "Bill Skarsgård"],
+      "trailer": "",
+      "playback": {
+        "available": false,
+        "provider": null,
+        "manifestUrl": null
+      }
+    },
+    {
+      "id": "movie-008",
+      "title": "The Super Mario Bros. Movie",
+      "originalTitle": "The Super Mario Bros. Movie",
+      "year": 2023,
+      "releaseDate": "2023-04-05",
+      "rating": 7.0,
+      "runtime": 92,
+      "type": "movie",
+      "status": "released",
+      "genres": ["Animation", "Adventure", "Comedy"],
+      "language": "English",
+      "country": "United States",
+      "poster": "https://image.tmdb.org/t/p/w500/qNBAXBIQlnOThrVvA6mA2B5ggV6.jpg",
+      "backdrop": "",
+      "description": "Mario and Luigi are transported to a magical world and embark on an adventure to save the Mushroom Kingdom.",
+      "featured": false,
+      "categories": ["popular", "recommended"],
+      "featuredCast": ["Chris Pratt", "Anya Taylor-Joy", "Charlie Day"],
+      "trailer": "",
+      "playback": {
+        "available": false,
+        "provider": null,
+        "manifestUrl": null
+      }
+    }
+  ]
+}
