@@ -6,130 +6,117 @@
   <meta name="theme-color" content="#080808">
 
   <title>My Profile | Universe Movies</title>
-  <meta name="description" content="Manage your Universe Movies profile and personal entertainment collection.">
+  <meta name="description" content="Manage your Universe Movies profile and personal viewing collection.">
 
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-  <!-- HEADER -->
   <header class="site-header">
-    <a href="../index.html" class="brand">
-      <span class="brand-symbol">✦</span>
-      <span class="brand-name">UNIVERSE <small>MOVIES</small></span>
+    <a href="../index.html" class="brand" aria-label="Universe Movies home">
+      <img src="../assets/logo.svg" alt="Universe Movies" class="brand-logo">
     </a>
 
     <nav class="desktop-nav">
       <a href="../index.html">Home</a>
       <a href="explore.html">Explore</a>
-      <a href="search.html">Search</a>
       <a href="watchlist.html">My List</a>
     </nav>
 
     <div class="header-actions">
-      <a href="search.html" class="icon-button" aria-label="Search">⌕</a>
-      <a href="profile.html" class="icon-button active" aria-label="Profile">◉</a>
+      <a href="search.html" class="header-search" aria-label="Search">⌕</a>
+      <a href="profile.html" class="profile-link active">Profile</a>
     </div>
   </header>
 
   <main class="page-container">
 
-    <!-- PROFILE INTRO -->
     <section class="page-heading">
-      <span class="eyebrow">YOUR PERSONAL SPACE</span>
+      <p class="eyebrow">YOUR PERSONAL SPACE</p>
       <h1>My <span class="gold-text">Profile</span></h1>
-      <p>Manage your entertainment experience.</p>
+      <p>Your Universe Movies experience.</p>
     </section>
 
-    <!-- PROFILE CARD -->
     <section class="profile-card">
 
-      <div class="profile-avatar">
-        <span>✦</span>
-      </div>
+      <div class="profile-avatar" aria-hidden="true">U</div>
 
       <div class="profile-information">
-        <span class="eyebrow">WELCOME TO YOUR UNIVERSE</span>
-        <h2 id="profileName">Guest User</h2>
-        <p id="profileStatus">Guest browsing mode</p>
+        <span class="profile-status">GUEST ACCOUNT</span>
+        <h2>Welcome, Movie Lover</h2>
+        <p>Your personal cinema journey starts here.</p>
       </div>
 
-      <span class="profile-badge">GUEST</span>
+      <span class="profile-badge">FREE</span>
 
     </section>
 
-    <!-- PROFILE STATISTICS -->
     <section class="profile-stats">
 
       <div class="profile-stat-card">
-        <span>♡</span>
+        <span class="stat-icon">♡</span>
         <strong id="savedCount">0</strong>
-        <small>Saved Titles</small>
+        <span>Saved Titles</span>
       </div>
 
       <div class="profile-stat-card">
-        <span>🎬</span>
-        <strong>0</strong>
-        <small>Watching</small>
+        <span class="stat-icon">🎬</span>
+        <strong id="catalogueCount">0</strong>
+        <span>Catalogue Titles</span>
       </div>
 
       <div class="profile-stat-card">
-        <span>✓</span>
+        <span class="stat-icon">◷</span>
         <strong>0</strong>
-        <small>Completed</small>
+        <span>Watch History</span>
       </div>
 
     </section>
 
-    <!-- PROFILE MENU -->
     <section class="profile-section">
-
       <div class="section-heading">
-        <h2>My Account</h2>
+        <h2>Account</h2>
       </div>
 
       <div class="profile-menu">
 
         <a href="watchlist.html" class="profile-menu-item">
           <span class="menu-icon">♡</span>
-          <span class="menu-text">
+          <span>
             <strong>My Watchlist</strong>
-            <small>Manage your saved movies and series</small>
+            <small>View your saved movies and series</small>
           </span>
           <span class="menu-arrow">→</span>
         </a>
 
         <a href="explore.html" class="profile-menu-item">
-          <span class="menu-icon">✧</span>
-          <span class="menu-text">
-            <strong>Discover Content</strong>
-            <small>Explore movies and TV series</small>
+          <span class="menu-icon">⌕</span>
+          <span>
+            <strong>Explore Catalogue</strong>
+            <small>Discover movies and series</small>
           </span>
           <span class="menu-arrow">→</span>
         </a>
 
         <a href="search.html" class="profile-menu-item">
-          <span class="menu-icon">⌕</span>
-          <span class="menu-text">
+          <span class="menu-icon">✧</span>
+          <span>
             <strong>Search</strong>
-            <small>Find your favourite titles</small>
+            <small>Find your next favourite title</small>
           </span>
           <span class="menu-arrow">→</span>
         </a>
 
       </div>
-
     </section>
 
-    <!-- SETTINGS -->
     <section class="profile-section">
-
       <div class="section-heading">
         <h2>Preferences</h2>
       </div>
@@ -137,109 +124,70 @@
       <div class="profile-menu">
 
         <div class="profile-menu-item">
-          <span class="menu-icon">🌙</span>
-          <span class="menu-text">
+          <span class="menu-icon">◐</span>
+          <span>
             <strong>Appearance</strong>
-            <small>Luxury Cinema · AMOLED Black</small>
+            <small>AMOLED dark cinema theme</small>
           </span>
-          <span class="setting-status">Default</span>
+          <span class="preference-value">Dark</span>
         </div>
 
         <div class="profile-menu-item">
-          <span class="menu-icon">🌐</span>
-          <span class="menu-text">
-            <strong>Language</strong>
-            <small>English</small>
+          <span class="menu-icon">◎</span>
+          <span>
+            <strong>Membership</strong>
+            <small>Your current access level</small>
           </span>
-          <span class="setting-status">EN</span>
+          <span class="preference-value">Free</span>
         </div>
 
-        <a href="../index.html" class="profile-menu-item">
-          <span class="menu-icon">⌂</span>
-          <span class="menu-text">
-            <strong>Back to Home</strong>
-            <small>Return to Universe Movies</small>
-          </span>
-          <span class="menu-arrow">→</span>
-        </a>
-
       </div>
-
     </section>
 
-    <!-- ACCOUNT NOTICE -->
-    <section class="profile-notice">
-      <span>ⓘ</span>
-      <div>
-        <strong>Guest Account</strong>
-        <p>
-          You are currently browsing as a guest. Account registration,
-          login and cloud synchronisation will be introduced in a future
-          development phase.
-        </p>
-      </div>
+    <section class="profile-signin">
+      <p class="eyebrow">COMING SOON</p>
+      <h2>Your account. Your cinema.</h2>
+      <p>
+        Account registration, cloud watchlists and synchronised
+        viewing history will be available when the account system
+        is implemented.
+      </p>
+      <button type="button" class="primary-button" disabled>
+        Sign In — Coming Soon
+      </button>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
   <footer class="site-footer">
-    <a href="../index.html" class="footer-brand">✦ UNIVERSE MOVIES</a>
+    <p>© <span id="currentYear"></span> Universe Movies.</p>
     <p>Your Universe. Your Cinema.</p>
-    <small>© <span id="currentYear"></span> Universe Movies.</small>
   </footer>
-
-  <!-- MOBILE NAVIGATION -->
-  <nav class="mobile-bottom-nav">
-    <a href="../index.html">
-      <span>⌂</span>
-      <small>Home</small>
-    </a>
-
-    <a href="explore.html">
-      <span>✧</span>
-      <small>Explore</small>
-    </a>
-
-    <a href="search.html">
-      <span>⌕</span>
-      <small>Search</small>
-    </a>
-
-    <a href="watchlist.html">
-      <span>♡</span>
-      <small>My List</small>
-    </a>
-
-    <a href="profile.html" class="active">
-      <span>◉</span>
-      <small>Profile</small>
-    </a>
-  </nav>
 
   <script src="../script.js"></script>
 
   <script>
-    document.getElementById("currentYear").textContent =
-      new Date().getFullYear();
+    document.addEventListener("DOMContentLoaded", async () => {
+      await UniverseMovies.ready;
 
-    function updateProfileStats() {
-      try {
-        if (typeof getWatchlist === "function") {
-          const saved = getWatchlist();
+      document.getElementById("savedCount").textContent =
+        getWatchlist().length;
 
-          const total = Array.isArray(saved)
-            ? saved.length
-            : 0;
+      document.getElementById("catalogueCount").textContent =
+        UniverseMovies.movies.length;
 
-          document.getElementById("savedCount").textContent = total;
+      window.addEventListener("universe:watchlist-updated", () => {
+        document.getElementById("savedCount").textContent =
+          getWatchlist().length;
+      });
+
+      window.addEventListener("storage", event => {
+        if (event.key === UniverseMovies.storageKey) {
+          document.getElementById("savedCount").textContent =
+            getWatchlist().length;
         }
-      } catch (error) {
-        document.getElementById("savedCount").textContent = "—";
-      }
-    }
-
-    updateProfileStats();
+      });
+    });
   </script>
 
 </body>
