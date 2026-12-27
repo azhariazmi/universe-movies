@@ -5,201 +5,203 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080808">
 
-  <title>Explore Movies & TV Series | Universe Movies</title>
-  <meta name="description" content="Explore movies and TV series across action, drama, comedy, science fiction and more at Universe Movies.">
+  <title>Explore Movies & Series | Universe Movies</title>
+  <meta name="description" content="Explore movies, series and genres on Universe Movies. Find your next cinematic experience.">
 
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-  <!-- HEADER -->
   <header class="site-header">
-    <a href="../index.html" class="brand">
-      <span class="brand-symbol">✦</span>
-      <span class="brand-name">UNIVERSE <small>MOVIES</small></span>
+    <a href="../index.html" class="brand" aria-label="Universe Movies home">
+      <img src="../assets/logo.svg" alt="Universe Movies" class="brand-logo">
     </a>
 
     <nav class="desktop-nav">
       <a href="../index.html">Home</a>
       <a href="explore.html" class="active">Explore</a>
-      <a href="search.html">Search</a>
       <a href="watchlist.html">My List</a>
     </nav>
 
     <div class="header-actions">
-      <a href="search.html" class="icon-button" aria-label="Search">⌕</a>
-      <a href="profile.html" class="icon-button" aria-label="Profile">◉</a>
+      <a href="search.html" class="header-search" aria-label="Search">⌕</a>
+      <a href="profile.html" class="profile-link">Profile</a>
     </div>
   </header>
 
   <main class="page-container">
 
-    <!-- PAGE INTRO -->
     <section class="page-heading">
-      <span class="eyebrow">YOUR ENTERTAINMENT DESTINATION</span>
-      <h1>Explore <span class="gold-text">Universe</span></h1>
-      <p>Discover your next favourite movie or series.</p>
+      <p class="eyebrow">EXPLORE THE COLLECTION</p>
+      <h1>Discover Your <span class="gold-text">Universe</span></h1>
+      <p>Explore stories, genres and cinematic worlds.</p>
     </section>
 
-    <!-- CONTENT TYPE -->
     <section class="explore-section">
       <div class="section-heading">
-        <h2>Browse Collection</h2>
+        <div>
+          <p class="eyebrow">BROWSE BY CATEGORY</p>
+          <h2>Choose your experience</h2>
+        </div>
       </div>
 
       <div class="explore-type-grid">
         <a href="#movies" class="explore-type-card">
           <span class="explore-type-icon">🎬</span>
-          <span>
-            <strong>Movies</strong>
-            <small>Discover films</small>
-          </span>
-          <span class="card-arrow">→</span>
+          <span class="explore-type-title">Movies</span>
+          <span class="explore-type-description">Feature films and cinema</span>
         </a>
 
         <a href="#series" class="explore-type-card">
           <span class="explore-type-icon">📺</span>
-          <span>
-            <strong>TV Series</strong>
-            <small>Explore episodes</small>
-          </span>
-          <span class="card-arrow">→</span>
+          <span class="explore-type-title">Series</span>
+          <span class="explore-type-description">Stories across episodes</span>
         </a>
       </div>
     </section>
 
-    <!-- GENRES -->
     <section class="explore-section">
       <div class="section-heading">
         <div>
-          <span class="eyebrow">FIND YOUR MOOD</span>
-          <h2>Browse by Genre</h2>
+          <p class="eyebrow">FIND YOUR GENRE</p>
+          <h2>Browse Genres</h2>
         </div>
       </div>
 
-      <div class="genre-grid">
-        <a href="#movies" class="genre-card genre-action">
-          <span>⚔️</span>
-          <strong>Action</strong>
-        </a>
-
-        <a href="#movies" class="genre-card genre-adventure">
-          <span>🌍</span>
-          <strong>Adventure</strong>
-        </a>
-
-        <a href="#movies" class="genre-card genre-comedy">
-          <span>😂</span>
-          <strong>Comedy</strong>
-        </a>
-
-        <a href="#movies" class="genre-card genre-drama">
-          <span>🎭</span>
-          <strong>Drama</strong>
-        </a>
-
-        <a href="#movies" class="genre-card genre-horror">
-          <span>👻</span>
-          <strong>Horror</strong>
-        </a>
-
-        <a href="#movies" class="genre-card genre-scifi">
-          <span>🚀</span>
-          <strong>Sci-Fi</strong>
-        </a>
-
-        <a href="#movies" class="genre-card genre-romance">
-          <span>❤️</span>
-          <strong>Romance</strong>
-        </a>
-
-        <a href="#movies" class="genre-card genre-thriller">
-          <span>🔍</span>
-          <strong>Thriller</strong>
-        </a>
+      <div class="genre-grid" id="genreGrid">
+        <p>Loading genres...</p>
       </div>
     </section>
 
-    <!-- MOVIES -->
     <section class="explore-section" id="movies">
       <div class="section-heading">
         <div>
-          <span class="eyebrow">THE BIG SCREEN COLLECTION</span>
+          <p class="eyebrow">FEATURE FILMS</p>
           <h2>Movies</h2>
         </div>
-        <a href="search.html?type=movie" class="text-link">View All →</a>
+        <a href="search.html?type=movie" class="text-link">View all →</a>
       </div>
 
-      <div class="empty-explore-state">
-        <span>🎞️</span>
-        <h3>Movie Collection</h3>
-        <p>Movie listings will appear here when the catalogue is connected.</p>
+      <div class="movie-grid" id="movieGrid">
+        <p>Loading movies...</p>
       </div>
     </section>
 
-    <!-- SERIES -->
     <section class="explore-section" id="series">
       <div class="section-heading">
         <div>
-          <span class="eyebrow">YOUR NEXT BINGE</span>
-          <h2>TV Series</h2>
+          <p class="eyebrow">EPISODIC STORIES</p>
+          <h2>Series</h2>
         </div>
-        <a href="search.html?type=series" class="text-link">View All →</a>
+        <a href="search.html?type=series" class="text-link">View all →</a>
       </div>
 
-      <div class="empty-explore-state">
-        <span>📺</span>
-        <h3>Series Collection</h3>
-        <p>Discover TV series and episodes in a future catalogue update.</p>
+      <div class="movie-grid" id="seriesGrid">
+        <p>Loading series...</p>
       </div>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
   <footer class="site-footer">
-    <a href="../index.html" class="footer-brand">✦ UNIVERSE MOVIES</a>
+    <p>© <span id="currentYear"></span> Universe Movies.</p>
     <p>Your Universe. Your Cinema.</p>
-    <small>© <span id="currentYear"></span> Universe Movies.</small>
   </footer>
 
-  <!-- MOBILE NAVIGATION -->
-  <nav class="mobile-bottom-nav">
-    <a href="../index.html">
-      <span>⌂</span>
-      <small>Home</small>
-    </a>
-
-    <a href="explore.html" class="active">
-      <span>✧</span>
-      <small>Explore</small>
-    </a>
-
-    <a href="search.html">
-      <span>⌕</span>
-      <small>Search</small>
-    </a>
-
-    <a href="watchlist.html">
-      <span>♡</span>
-      <small>My List</small>
-    </a>
-
-    <a href="profile.html">
-      <span>◉</span>
-      <small>Profile</small>
-    </a>
-  </nav>
+  <script src="../script.js"></script>
 
   <script>
-    document.getElementById("currentYear").textContent =
-      new Date().getFullYear();
+    document.addEventListener("DOMContentLoaded", async () => {
+      const movieGrid = document.getElementById("movieGrid");
+      const seriesGrid = document.getElementById("seriesGrid");
+      const genreGrid = document.getElementById("genreGrid");
+
+      function getType(movie) {
+        return String(movie.type || "movie").toLowerCase();
+      }
+
+      function renderCollection(container, movies, emptyMessage) {
+        if (!movies.length) {
+          container.innerHTML = `
+            <div class="empty-explore-state">
+              <h3>${emptyMessage}</h3>
+              <p>More titles will be added to the catalogue.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = movies
+          .map(movie => createMovieCard(movie))
+          .join("");
+      }
+
+      function renderGenres(movies) {
+        const genres = [
+          ...new Set(
+            movies.flatMap(movie =>
+              Array.isArray(movie.genres) ? movie.genres : []
+            )
+          )
+        ].sort((a, b) => a.localeCompare(b));
+
+        if (!genres.length) {
+          genreGrid.innerHTML = "<p>No genres available.</p>";
+          return;
+        }
+
+        genreGrid.innerHTML = genres.map(genre => `
+          <a
+            class="genre-card"
+            href="search.html?q=${encodeURIComponent(genre)}"
+          >
+            <span>${escapeHTML(genre)}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        `).join("");
+      }
+
+      try {
+        await UniverseMovies.ready;
+
+        const movies = UniverseMovies.movies || [];
+
+        const featureFilms = movies.filter(movie =>
+          getType(movie) === "movie"
+        );
+
+        const televisionSeries = movies.filter(movie =>
+          getType(movie) === "series"
+        );
+
+        renderGenres(movies);
+
+        renderCollection(
+          movieGrid,
+          featureFilms,
+          "No movies available"
+        );
+
+        renderCollection(
+          seriesGrid,
+          televisionSeries,
+          "No series available yet"
+        );
+
+      } catch (error) {
+        console.error("Explore catalogue error:", error);
+
+        movieGrid.innerHTML = "<p>Unable to load movies.</p>";
+        seriesGrid.innerHTML = "<p>Unable to load series.</p>";
+        genreGrid.innerHTML = "<p>Unable to load genres.</p>";
+      }
+    });
   </script>
 
 </body>
