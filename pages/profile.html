@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+
+  <title>My Profile | Universe Movies</title>
+  <meta name="description" content="Manage your Universe Movies profile and personal entertainment collection.">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="../index.html" class="brand">
+      <span class="brand-symbol">✦</span>
+      <span class="brand-name">UNIVERSE <small>MOVIES</small></span>
+    </a>
+
+    <nav class="desktop-nav">
+      <a href="../index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="search.html">Search</a>
+      <a href="watchlist.html">My List</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="search.html" class="icon-button" aria-label="Search">⌕</a>
+      <a href="profile.html" class="icon-button active" aria-label="Profile">◉</a>
+    </div>
+  </header>
+
+  <main class="page-container">
+
+    <!-- PROFILE INTRO -->
+    <section class="page-heading">
+      <span class="eyebrow">YOUR PERSONAL SPACE</span>
+      <h1>My <span class="gold-text">Profile</span></h1>
+      <p>Manage your entertainment experience.</p>
+    </section>
+
+    <!-- PROFILE CARD -->
+    <section class="profile-card">
+
+      <div class="profile-avatar">
+        <span>✦</span>
+      </div>
+
+      <div class="profile-information">
+        <span class="eyebrow">WELCOME TO YOUR UNIVERSE</span>
+        <h2 id="profileName">Guest User</h2>
+        <p id="profileStatus">Guest browsing mode</p>
+      </div>
+
+      <span class="profile-badge">GUEST</span>
+
+    </section>
+
+    <!-- PROFILE STATISTICS -->
+    <section class="profile-stats">
+
+      <div class="profile-stat-card">
+        <span>♡</span>
+        <strong id="savedCount">0</strong>
+        <small>Saved Titles</small>
+      </div>
+
+      <div class="profile-stat-card">
+        <span>🎬</span>
+        <strong>0</strong>
+        <small>Watching</small>
+      </div>
+
+      <div class="profile-stat-card">
+        <span>✓</span>
+        <strong>0</strong>
+        <small>Completed</small>
+      </div>
+
+    </section>
+
+    <!-- PROFILE MENU -->
+    <section class="profile-section">
+
+      <div class="section-heading">
+        <h2>My Account</h2>
+      </div>
+
+      <div class="profile-menu">
+
+        <a href="watchlist.html" class="profile-menu-item">
+          <span class="menu-icon">♡</span>
+          <span class="menu-text">
+            <strong>My Watchlist</strong>
+            <small>Manage your saved movies and series</small>
+          </span>
+          <span class="menu-arrow">→</span>
+        </a>
+
+        <a href="explore.html" class="profile-menu-item">
+          <span class="menu-icon">✧</span>
+          <span class="menu-text">
+            <strong>Discover Content</strong>
+            <small>Explore movies and TV series</small>
+          </span>
+          <span class="menu-arrow">→</span>
+        </a>
+
+        <a href="search.html" class="profile-menu-item">
+          <span class="menu-icon">⌕</span>
+          <span class="menu-text">
+            <strong>Search</strong>
+            <small>Find your favourite titles</small>
+          </span>
+          <span class="menu-arrow">→</span>
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="profile-section">
+
+      <div class="section-heading">
+        <h2>Preferences</h2>
+      </div>
+
+      <div class="profile-menu">
+
+        <div class="profile-menu-item">
+          <span class="menu-icon">🌙</span>
+          <span class="menu-text">
+            <strong>Appearance</strong>
+            <small>Luxury Cinema · AMOLED Black</small>
+          </span>
+          <span class="setting-status">Default</span>
+        </div>
+
+        <div class="profile-menu-item">
+          <span class="menu-icon">🌐</span>
+          <span class="menu-text">
+            <strong>Language</strong>
+            <small>English</small>
+          </span>
+          <span class="setting-status">EN</span>
+        </div>
+
+        <a href="../index.html" class="profile-menu-item">
+          <span class="menu-icon">⌂</span>
+          <span class="menu-text">
+            <strong>Back to Home</strong>
+            <small>Return to Universe Movies</small>
+          </span>
+          <span class="menu-arrow">→</span>
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- ACCOUNT NOTICE -->
+    <section class="profile-notice">
+      <span>ⓘ</span>
+      <div>
+        <strong>Guest Account</strong>
+        <p>
+          You are currently browsing as a guest. Account registration,
+          login and cloud synchronisation will be introduced in a future
+          development phase.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <a href="../index.html" class="footer-brand">✦ UNIVERSE MOVIES</a>
+    <p>Your Universe. Your Cinema.</p>
+    <small>© <span id="currentYear"></span> Universe Movies.</small>
+  </footer>
+
+  <!-- MOBILE NAVIGATION -->
+  <nav class="mobile-bottom-nav">
+    <a href="../index.html">
+      <span>⌂</span>
+      <small>Home</small>
+    </a>
+
+    <a href="explore.html">
+      <span>✧</span>
+      <small>Explore</small>
+    </a>
+
+    <a href="search.html">
+      <span>⌕</span>
+      <small>Search</small>
+    </a>
+
+    <a href="watchlist.html">
+      <span>♡</span>
+      <small>My List</small>
+    </a>
+
+    <a href="profile.html" class="active">
+      <span>◉</span>
+      <small>Profile</small>
+    </a>
+  </nav>
+
+  <script src="../script.js"></script>
+
+  <script>
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+    function updateProfileStats() {
+      try {
+        if (typeof getWatchlist === "function") {
+          const saved = getWatchlist();
+
+          const total = Array.isArray(saved)
+            ? saved.length
+            : 0;
+
+          document.getElementById("savedCount").textContent = total;
+        }
+      } catch (error) {
+        document.getElementById("savedCount").textContent = "—";
+      }
+    }
+
+    updateProfileStats();
+  </script>
+
+</body>
+</html>
