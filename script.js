@@ -1,13 +1,13 @@
-"use strict";
-
 /* =========================================
    UNIVERSE MOVIES
-   Central Frontend Application
-   Version 2.0.0
+   Main Application Script
+   Version 2.2.0
 ========================================= */
 
+"use strict";
+
 const UniverseMovies = {
-  version: "2.0.0",
+  version: "2.2.0",
   storageKey: "universe_movies_watchlist",
   movies: [],
   catalogue: null,
@@ -17,7 +17,46 @@ const UniverseMovies = {
 window.UniverseMovies = UniverseMovies;
 
 /* =========================================
-   1. LOAD MOVIE CATALOGUE
+   UTILITIES
+========================================= */
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
+}
+
+function safeMediaURL(value) {
+  if (!value) return "";
+
+  try {
+    const url = new URL(value, window.location.href);
+
+    if (!["http:", "https:"].includes(url.protocol)) {
+      return "";
+    }
+
+    return url.href;
+  } catch {
+    return "";
+  }
+}
+
+function getDetailsPagePath() {
+  const isPagesDirectory =
+    window.location.pathname.includes("/pages/");
+
+  return isPagesDirectory
+    ? "details.html"
+    : "pages/details.html";
+}
+
+/* =========================================
+   CATALOGUE
 ========================================= */
 
 async function loadMovieCatalogue() {
@@ -29,39 +68,49 @@ async function loadMovieCatalogue() {
     : "data/demo-movies.json";
 
   try {
-    const response = await fetch(cataloguePath);
+    const response = await fetch(cataloguePath, {
+      cache: "no-cache"
+    });
 
     if (!response.ok) {
-      throw new Error("Unable to load movie catalogue.");
+      throw new Error(
+        `Catalogue request failed: ${response.status}`
+      );
     }
 
     const data = await response.json();
 
     if (!Array.isArray(data.movies)) {
-      throw new Error("Invalid movie catalogue format.");
+      throw new Error("Invalid catalogue format.");
     }
 
     UniverseMovies.catalogue = data;
     UniverseMovies.movies = data.movies;
 
-    console.info(
-      `Universe Movies: ${data.movies.length} titles loaded.`
+    document.dispatchEvent(
+      new CustomEvent("universe:catalogue-loaded", {
+        detail: {
+          count: data.movies.length
+        }
+      })
     );
 
     return data.movies;
 
   } catch (error) {
-    console.error("Catalogue error:", error);
+    console.error("Universe Movies catalogue error:", error);
 
     UniverseMovies.catalogue = null;
     UniverseMovies.movies = [];
+
+    showNotification("Unable to load the movie catalogue.");
 
     return [];
   }
 }
 
 /* =========================================
-   2. WATCHLIST STORAGE
+   WATCHLIST STORAGE
 ========================================= */
 
 function getWatchlist() {
@@ -72,7 +121,9 @@ function getWatchlist() {
 
     const parsed = saved ? JSON.parse(saved) : [];
 
-    return Array.isArray(parsed) ? parsed : [];
+    return Array.isArray(parsed)
+      ? [...new Set(parsed.map(String))]
+      : [];
 
   } catch (error) {
     console.error("Watchlist read error:", error);
@@ -82,59 +133,76 @@ function getWatchlist() {
 
 function saveWatchlist(items) {
   try {
+    const cleanItems = [
+      ...new Set(items.map(String))
+    ];
+
     localStorage.setItem(
       UniverseMovies.storageKey,
-      JSON.stringify(items)
+      JSON.stringify(cleanItems)
     );
 
     window.dispatchEvent(
-      new CustomEvent("universe:watchlist-updated")
+      new CustomEvent("universe:watchlist-updated", {
+        detail: {
+          items: cleanItems
+        }
+      })
     );
 
     return true;
 
   } catch (error) {
     console.error("Watchlist save error:", error);
+
     showNotification("Unable to save your watchlist.");
+
     return false;
   }
 }
 
 function isInWatchlist(movieId) {
-  return getWatchlist().some(
-    item => String(item) === String(movieId)
-  );
+  return getWatchlist().includes(String(movieId));
 }
 
 function addToWatchlist(movieId) {
+  const movie = UniverseMovies.movies.find(
+    item => String(item.id) === String(movieId)
+  );
+
+  if (!movie) {
+    showNotification("Movie not found.");
+    return false;
+  }
+
   if (isInWatchlist(movieId)) {
     return false;
   }
 
-  const items = getWatchlist();
-  items.push(String(movieId));
+  const success = saveWatchlist([
+    ...getWatchlist(),
+    String(movieId)
+  ]);
 
-  const saved = saveWatchlist(items);
-
-  if (saved) {
-    showNotification("Added to My List ♥");
+  if (success) {
+    showNotification("Added to My List.");
   }
 
-  return saved;
+  return success;
 }
 
 function removeFromWatchlist(movieId) {
-  const items = getWatchlist().filter(
-    item => String(item) !== String(movieId)
+  const updated = getWatchlist().filter(
+    id => id !== String(movieId)
   );
 
-  const saved = saveWatchlist(items);
+  const success = saveWatchlist(updated);
 
-  if (saved) {
-    showNotification("Removed from My List");
+  if (success) {
+    showNotification("Removed from My List.");
   }
 
-  return saved;
+  return success;
 }
 
 function toggleWatchlist(movieId) {
@@ -143,13 +211,14 @@ function toggleWatchlist(movieId) {
     return false;
   }
 
-  addToWatchlist(movieId);
-  return true;
+  return addToWatchlist(movieId);
 }
 
 /* =========================================
-   3. NOTIFICATIONS
+   NOTIFICATIONS
 ========================================= */
+
+let notificationTimer;
 
 function showNotification(message) {
   let notification = document.getElementById(
@@ -171,15 +240,15 @@ function showNotification(message) {
   notification.textContent = message;
   notification.classList.add("show");
 
-  clearTimeout(notification.hideTimer);
+  clearTimeout(notificationTimer);
 
-  notification.hideTimer = setTimeout(() => {
+  notificationTimer = setTimeout(() => {
     notification.classList.remove("show");
   }, 2500);
 }
 
 /* =========================================
-   4. MOVIE SEARCH
+   SEARCH
 ========================================= */
 
 function searchMovies(query) {
@@ -188,11 +257,11 @@ function searchMovies(query) {
     .toLowerCase();
 
   if (!keyword) {
-    return [];
+    return [...UniverseMovies.movies];
   }
 
   return UniverseMovies.movies.filter(movie => {
-    const searchableText = [
+    const searchable = [
       movie.title,
       movie.originalTitle,
       movie.description,
@@ -206,83 +275,71 @@ function searchMovies(query) {
       .join(" ")
       .toLowerCase();
 
-    return searchableText.includes(keyword);
+    return searchable.includes(keyword);
   });
 }
 
 /* =========================================
-   5. SAFE HTML HELPERS
-========================================= */
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(
-    /[&<>"']/g,
-    character => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    })[character]
-  );
-}
-
-function safeMediaURL(value) {
-  try {
-    const url = new URL(value, window.location.href);
-
-    if (
-      url.protocol === "https:" ||
-      url.protocol === "http:"
-    ) {
-      return url.href;
-    }
-
-  } catch (error) {}
-
-  return "https://placehold.co/400x600/111111/d8b875?text=Universe+Movies";
-}
-
-/* =========================================
-   6. MOVIE CARD COMPONENT
+   MOVIE CARD
 ========================================= */
 
 function createMovieCard(movie) {
-  if (!movie || !movie.id) {
-    return "";
-  }
+  if (!movie) return "";
 
   const id = escapeHTML(movie.id);
-  const title = escapeHTML(movie.title);
+  const title = escapeHTML(movie.title || "Untitled");
   const year = escapeHTML(movie.year || "");
   const rating = escapeHTML(movie.rating || "N/A");
-  const poster = escapeHTML(safeMediaURL(movie.poster));
+
+  const poster = safeMediaURL(movie.poster);
+
+  const type = escapeHTML(
+    movie.type === "series" ? "Series" : "Movie"
+  );
+
+  const detailsPath = getDetailsPagePath();
+
+  const detailsURL =
+    `${detailsPath}?id=${encodeURIComponent(movie.id)}`;
 
   const saved = isInWatchlist(movie.id);
 
-  const type = movie.type === "series"
-    ? "TV SERIES"
-    : "MOVIE";
+  const imageHTML = poster
+    ? `
+      <img
+        class="movie-poster"
+        src="${escapeHTML(poster)}"
+        alt="${title} poster"
+        loading="lazy"
+        onerror="this.style.visibility='hidden'"
+      >
+    `
+    : `
+      <div class="movie-poster movie-poster-placeholder">
+        <span>${title}</span>
+      </div>
+    `;
 
   return `
-    <article class="movie-card">
+    <article class="movie-card" data-movie-id="${id}">
 
       <a
-        href="details.html?id=${encodeURIComponent(id)}"
+        href="${detailsURL}"
         class="movie-card-link"
         aria-label="View ${title}"
       >
-        <div class="movie-poster">
-          <img
-            src="${poster}"
-            alt="${title} poster"
-            loading="lazy"
-            onerror="this.onerror=null;this.src='https://placehold.co/400x600/111111/d8b875?text=Universe+Movies';"
-          >
+        <div class="movie-poster-wrapper">
 
-          <span class="movie-rating">★ ${rating}</span>
+          ${imageHTML}
 
-          <span class="movie-type">${type}</span>
+          <span class="movie-rating">
+            ★ ${rating}
+          </span>
+
+          <span class="movie-type">
+            ${type}
+          </span>
+
         </div>
 
         <div class="movie-info">
@@ -293,9 +350,9 @@ function createMovieCard(movie) {
 
       <button
         type="button"
-        class="watchlist-toggle"
+        class="watchlist-toggle ${saved ? "active" : ""}"
         data-movie-id="${id}"
-        aria-label="${saved ? "Remove from" : "Add to"} My List"
+        aria-label="${saved ? "Remove from" : "Add to"} watchlist"
         aria-pressed="${saved}"
       >
         ${saved ? "♥" : "♡"}
@@ -306,7 +363,7 @@ function createMovieCard(movie) {
 }
 
 /* =========================================
-   7. WATCHLIST BUTTON EVENTS
+   WATCHLIST BUTTON EVENTS
 ========================================= */
 
 function setupWatchlistButtons() {
@@ -315,130 +372,124 @@ function setupWatchlistButtons() {
       ".watchlist-toggle"
     );
 
-    if (!button) {
-      return;
-    }
+    if (!button) return;
 
     event.preventDefault();
     event.stopPropagation();
 
     const movieId = button.dataset.movieId;
 
-    if (!movieId) {
-      return;
-    }
+    if (!movieId) return;
 
     const saved = toggleWatchlist(movieId);
 
-    button.textContent = saved ? "♥" : "♡";
+    const isSaved = isInWatchlist(movieId);
+
+    button.classList.toggle("active", isSaved);
+
+    button.textContent = isSaved ? "♥" : "♡";
 
     button.setAttribute(
       "aria-pressed",
-      String(saved)
+      String(isSaved)
     );
 
     button.setAttribute(
       "aria-label",
-      saved ? "Remove from My List" : "Add to My List"
+      `${isSaved ? "Remove from" : "Add to"} watchlist`
     );
   });
 }
 
 /* =========================================
-   8. FOOTER YEAR
+   IMAGE FALLBACK
 ========================================= */
 
-function updateCurrentYear() {
-  const year = document.getElementById("currentYear");
+function setupImageFallback() {
+  document.addEventListener("error", event => {
+    const image = event.target;
 
-  if (year) {
-    year.textContent = new Date().getFullYear();
-  }
+    if (
+      image instanceof HTMLImageElement &&
+      image.classList.contains("movie-poster")
+    ) {
+      image.style.visibility = "hidden";
+    }
+  }, true);
 }
 
 /* =========================================
-   9. MOBILE NAVIGATION
+   MOBILE NAVIGATION
 ========================================= */
 
 function setupMobileNavigation() {
   const currentPath = window.location.pathname;
 
-  document.querySelectorAll(
-    ".mobile-bottom-nav a, .desktop-nav a"
-  ).forEach(link => {
-    const linkPath = new URL(
+  document.querySelectorAll(".mobile-nav a").forEach(link => {
+    const linkURL = new URL(
       link.href,
       window.location.href
-    ).pathname;
+    );
 
-    if (linkPath === currentPath) {
+    if (linkURL.pathname === currentPath) {
       link.classList.add("active");
+    } else {
+      link.classList.remove("active");
     }
   });
 }
 
 /* =========================================
-   10. IMAGE FALLBACK
+   FOOTER YEAR
 ========================================= */
 
-function setupImageFallback() {
-  document.addEventListener("error", event => {
-    if (event.target.tagName !== "IMG") {
-      return;
-    }
-
-    if (event.target.dataset.fallbackApplied) {
-      return;
-    }
-
-    event.target.dataset.fallbackApplied = "true";
-
-    event.target.src =
-      "https://placehold.co/400x600/111111/d8b875?text=Universe+Movies";
-
-  }, true);
+function updateCurrentYear() {
+  document.querySelectorAll("#currentYear").forEach(element => {
+    element.textContent = new Date().getFullYear();
+  });
 }
 
 /* =========================================
-   11. INITIALISE APPLICATION
+   APPLICATION INITIALIZATION
 ========================================= */
 
 function initializeUniverseMovies() {
   setupWatchlistButtons();
-  updateCurrentYear();
-  setupMobileNavigation();
   setupImageFallback();
-
-  window.addEventListener(
-    "universe:watchlist-updated",
-    () => {
-      document.dispatchEvent(
-        new CustomEvent("universe:watchlist-refresh")
-      );
-    }
-  );
+  setupMobileNavigation();
+  updateCurrentYear();
 }
-
-UniverseMovies.ready = loadMovieCatalogue();
-
-document.addEventListener(
-  "DOMContentLoaded",
-  initializeUniverseMovies
-);
 
 /* =========================================
    GLOBAL FUNCTIONS
-   Used by other HTML pages
 ========================================= */
 
-window.getWatchlist = getWatchlist;
-window.saveWatchlist = saveWatchlist;
-window.isInWatchlist = isInWatchlist;
-window.addToWatchlist = addToWatchlist;
-window.removeFromWatchlist = removeFromWatchlist;
-window.toggleWatchlist = toggleWatchlist;
+Object.assign(window, {
+  getWatchlist,
+  saveWatchlist,
+  isInWatchlist,
+  addToWatchlist,
+  removeFromWatchlist,
+  toggleWatchlist,
+  searchMovies,
+  createMovieCard,
+  showNotification,
+  escapeHTML,
+  safeMediaURL
+});
 
-window.searchMovies = searchMovies;
-window.createMovieCard = createMovieCard;
-window.showNotification = showNotification;
-window.escapeHTML = escapeHTML;
+/* =========================================
+   START APPLICATION
+========================================= */
+
+UniverseMovies.ready = loadMovieCatalogue();
+
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    initializeUniverseMovies,
+    { once: true }
+  );
+} else {
+  initializeUniverseMovies();
+}
