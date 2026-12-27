@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+
+  <title>My Watchlist | Universe Movies</title>
+  <meta name="description" content="Your personal movie and TV series collection on Universe Movies.">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="../index.html" class="brand">
+      <span class="brand-symbol">✦</span>
+      <span class="brand-name">UNIVERSE <small>MOVIES</small></span>
+    </a>
+
+    <nav class="desktop-nav">
+      <a href="../index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="search.html">Search</a>
+      <a href="watchlist.html" class="active">My List</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="search.html" class="icon-button" aria-label="Search">⌕</a>
+      <a href="profile.html" class="icon-button" aria-label="Profile">◉</a>
+    </div>
+  </header>
+
+  <main class="page-container">
+
+    <!-- PAGE INTRO -->
+    <section class="page-heading">
+      <span class="eyebrow">YOUR PERSONAL COLLECTION</span>
+      <h1>My <span class="gold-text">Watchlist</span></h1>
+      <p>All your favourite movies and series in one place.</p>
+    </section>
+
+    <!-- WATCHLIST SUMMARY -->
+    <section class="watchlist-summary">
+      <div>
+        <span class="eyebrow">SAVED TITLES</span>
+        <h2 id="watchlistCount">0 Titles</h2>
+      </div>
+
+      <a href="explore.html" class="text-link">
+        Discover More →
+      </a>
+    </section>
+
+    <!-- WATCHLIST CONTENT -->
+    <section class="explore-section">
+
+      <div id="watchlistLoading" class="empty-explore-state">
+        <span>✦</span>
+        <h3>Loading Your Collection</h3>
+        <p>Please wait while we retrieve your saved titles.</p>
+      </div>
+
+      <div id="watchlistGrid" class="movie-grid"></div>
+
+      <div id="watchlistEmpty" class="empty-explore-state" hidden>
+        <span>♡</span>
+        <h3>Your Watchlist Is Empty</h3>
+        <p>Save movies and TV series to build your personal collection.</p>
+        <a href="explore.html" class="primary-button">
+          Explore Movies
+        </a>
+      </div>
+
+      <div id="watchlistError" class="empty-explore-state" hidden>
+        <span>⚠</span>
+        <h3>Unable to Load Your Watchlist</h3>
+        <p id="watchlistErrorMessage">Please try again later.</p>
+        <button id="retryButton" class="secondary-button" type="button">
+          Try Again
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <a href="../index.html" class="footer-brand">✦ UNIVERSE MOVIES</a>
+    <p>Your Universe. Your Cinema.</p>
+    <small>© <span id="currentYear"></span> Universe Movies.</small>
+  </footer>
+
+  <!-- MOBILE NAVIGATION -->
+  <nav class="mobile-bottom-nav">
+    <a href="../index.html">
+      <span>⌂</span>
+      <small>Home</small>
+    </a>
+
+    <a href="explore.html">
+      <span>✧</span>
+      <small>Explore</small>
+    </a>
+
+    <a href="search.html">
+      <span>⌕</span>
+      <small>Search</small>
+    </a>
+
+    <a href="watchlist.html" class="active">
+      <span>♡</span>
+      <small>My List</small>
+    </a>
+
+    <a href="profile.html">
+      <span>◉</span>
+      <small>Profile</small>
+    </a>
+  </nav>
+
+  <script src="../script.js"></script>
+
+  <script>
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+    const grid = document.getElementById("watchlistGrid");
+    const loading = document.getElementById("watchlistLoading");
+    const empty = document.getElementById("watchlistEmpty");
+    const errorBox = document.getElementById("watchlistError");
+    const count = document.getElementById("watchlistCount");
+
+    function showState(state) {
+      loading.hidden = state !== "loading";
+      empty.hidden = state !== "empty";
+      errorBox.hidden = state !== "error";
+      grid.hidden = state !== "results";
+    }
+
+    async function loadWatchlist() {
+      showState("loading");
+      grid.replaceChildren();
+
+      try {
+        if (typeof getWatchlist !== "function") {
+          throw new Error("Watchlist functions are not available.");
+        }
+
+        const response = await fetch("../data/demo-movies.json");
+
+        if (!response.ok) {
+          throw new Error("Unable to load the movie catalogue.");
+        }
+
+        const catalogue = await response.json();
+
+        const savedItems = getWatchlist();
+
+        const savedIds = Array.isArray(savedItems)
+          ? savedItems.map(item =>
+              typeof item === "object" && item !== null
+                ? String(item.id)
+                : String(item)
+            )
+          : [];
+
+        const savedMovies = catalogue.movies.filter(movie =>
+          savedIds.includes(String(movie.id))
+        );
+
+        count.textContent =
+          `${savedMovies.length} ${savedMovies.length === 1 ? "Title" : "Titles"}`;
+
+        if (savedMovies.length === 0) {
+          showState("empty");
+          return;
+        }
+
+        if (typeof createMovieCard !== "function") {
+          throw new Error("Movie card component is unavailable.");
+        }
+
+        savedMovies.forEach(movie => {
+          const wrapper = document.createElement("div");
+          wrapper.innerHTML = createMovieCard(movie);
+
+          const card = wrapper.firstElementChild;
+
+          if (!card) return;
+
+          grid.appendChild(card);
+        });
+
+        showState("results");
+
+      } catch (error) {
+        document.getElementById("watchlistErrorMessage").textContent =
+          error.message;
+
+        showState("error");
+      }
+    }
+
+    document.getElementById("retryButton").addEventListener(
+      "click",
+      loadWatchlist
+    );
+
+    // Refresh the page when a saved title is removed.
+    grid.addEventListener("click", event => {
+      if (event.target.closest(".watchlist-toggle")) {
+        setTimeout(loadWatchlist, 100);
+      }
+    });
+
+    loadWatchlist();
+  </script>
+
+</body>
+</html>
